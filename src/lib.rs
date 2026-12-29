@@ -2,8 +2,8 @@
 use std::sync::mpsc::channel;
 
 use bevy::{
-    prelude::*,
     asset::RenderAssetUsages,
+    prelude::*,
     render::render_resource::{Extent3d, TextureDimension, TextureFormat},
     // time::Stopwatch,
 };
@@ -234,7 +234,7 @@ fn upload_frame_native(
         );
     }
 
-    write_frame_to_image(image, frame.extent, frame.pixels, format);
+    write_frame_to_image(image.into_inner(), frame.extent, frame.pixels, format);
     webcam.resolution = frame.extent;
 }
 
@@ -272,7 +272,7 @@ fn upload_frame_wasm(
         );
     }
     write_frame_to_image(
-        image,
+        image.into_inner(),
         extent,
         frame.pixels,
         frame_texture_format(webcam.is_srgb),
