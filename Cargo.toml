@@ -3,7 +3,7 @@ name = "bevy_webcam"
 description = "bevy webcam plugin"
 version = "0.4.0"
 edition = "2024"
-rust-version = "1.89.0"
+rust-version = "1.97.1"
 authors = ["mosure <mitchell@mosure.me>"]
 license = "MIT OR Apache-2.0"
 keywords = [
@@ -16,7 +16,6 @@ categories = [
   "rendering",
   "rendering::data-formats",
 ]
-homepage = "https://github.com/mosure/bevy_webcam"
 repository = "https://github.com/mosure/bevy_webcam"
 readme = "README.md"
 exclude = [
@@ -36,10 +35,10 @@ default = []
 
 
 [dependencies]
-flume = "^0.11"
+flume = "^0.12"
 
 [dependencies.bevy]
-version = "0.18"
+version = "^0.20"
 default-features = false
 features = [
   "bevy_asset",
@@ -61,7 +60,7 @@ features = [
   "std",
   "tonemapping_luts",
   "webgpu",
-  "x11",
+  "wayland",
   "zstd_rust",
 ]
 
@@ -71,7 +70,7 @@ nokhwa = { version = "0.10", features = ["input-native", "camera-sync-impl"] }
 
 [target.'cfg(target_arch = "wasm32")'.dependencies]
 console_error_panic_hook = "0.1"
-getrandom = { version = "0.3", default-features = false, features = ["wasm_js"] }
+getrandom = { version = "0.4", default-features = false, features = ["wasm_js"] }
 wasm-bindgen = "0.2"
 nokhwa = { version = "0.10", default-features = false }
 
@@ -91,7 +90,7 @@ features = [
 [dev-dependencies]
 criterion = { version = "0.8", features = ["html_reports"] }
 futures-intrusive = { version = "0.5.0" }
-pollster = { version = "0.4.0" }
+pollster = { version = "^1.0" }
 
 [profile.dev.package."*"]
 opt-level = 3

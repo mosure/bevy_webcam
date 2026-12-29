@@ -1,32 +1,25 @@
 use bevy::{
-    prelude::*,
     app::AppExit,
     color::palettes::css::GOLD,
-    diagnostic::{
-        DiagnosticsStore,
-        FrameTimeDiagnosticsPlugin,
-    },
+    diagnostic::{DiagnosticsStore, FrameTimeDiagnosticsPlugin},
+    prelude::*,
 };
 
-use bevy_webcam::{
-    BevyWebcamPlugin,
-    WebcamStream,
-};
-
+use bevy_webcam::{BevyWebcamPlugin, WebcamStream};
 
 fn main() {
     let mut app = App::new();
 
     app.add_plugins((
-        DefaultPlugins
-            .set(WindowPlugin {
-                primary_window: Window {
-                    title: "bevy_webcam".to_string(),
-                    fit_canvas_to_parent: true,
-                    ..default()
-                }.into(),
+        DefaultPlugins.set(WindowPlugin {
+            primary_window: Window {
+                title: "bevy_webcam".to_string(),
+                fit_canvas_to_parent: true,
                 ..default()
-            }),
+            }
+            .into(),
+            ..default()
+        }),
         BevyWebcamPlugin::default(),
     ));
 
@@ -41,11 +34,7 @@ fn main() {
     app.run();
 }
 
-
-fn setup_ui(
-    mut commands: Commands,
-    stream: Res<WebcamStream>,
-) {
+fn setup_ui(mut commands: Commands, stream: Res<WebcamStream>) {
     commands.spawn(Camera2d);
 
     commands.spawn((
@@ -61,46 +50,40 @@ fn setup_ui(
     ));
 }
 
-
-pub fn press_esc_close(
-    keys: Res<ButtonInput<KeyCode>>,
-    mut exit: MessageWriter<AppExit>
-) {
+pub fn press_esc_close(keys: Res<ButtonInput<KeyCode>>, mut exit: MessageWriter<AppExit>) {
     if keys.just_pressed(KeyCode::Escape) {
         exit.write(AppExit::Success);
     }
 }
 
-
-fn fps_display_setup(
-    mut commands: Commands,
-    asset_server: Res<AssetServer>,
-) {
-    commands.spawn((
-        Text("fps: ".to_string()),
-        TextFont {
-            font: asset_server.load("fonts/Caveat-Bold.ttf"),
-            font_size: 60.0,
-            ..Default::default()
-        },
-        TextColor(Color::WHITE),
-        Node {
-            position_type: PositionType::Absolute,
-            bottom: Val::Px(5.0),
-            left: Val::Px(15.0),
-            ..default()
-        },
-        ZIndex(2),
-    )).with_child((
-        FpsText,
-        TextColor(Color::Srgba(GOLD)),
-        TextFont {
-            font: asset_server.load("fonts/Caveat-Bold.ttf"),
-            font_size: 60.0,
-            ..Default::default()
-        },
-        TextSpan::default(),
-    ));
+fn fps_display_setup(mut commands: Commands, asset_server: Res<AssetServer>) {
+    commands
+        .spawn((
+            Text("fps: ".to_string()),
+            TextFont {
+                font: asset_server.load("fonts/Caveat-Bold.ttf").into(),
+                font_size: FontSize::Px(60.0),
+                ..Default::default()
+            },
+            TextColor(Color::WHITE),
+            Node {
+                position_type: PositionType::Absolute,
+                bottom: Val::Px(5.0),
+                left: Val::Px(15.0),
+                ..default()
+            },
+            ZIndex(2),
+        ))
+        .with_child((
+            FpsText,
+            TextColor(Color::Srgba(GOLD)),
+            TextFont {
+                font: asset_server.load("fonts/Caveat-Bold.ttf").into(),
+                font_size: FontSize::Px(60.0),
+                ..Default::default()
+            },
+            TextSpan::default(),
+        ));
 }
 
 #[derive(Component)]
