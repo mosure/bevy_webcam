@@ -16,7 +16,6 @@ categories = [
   "rendering",
   "rendering::data-formats",
 ]
-homepage = "https://github.com/mosure/bevy_webcam"
 repository = "https://github.com/mosure/bevy_webcam"
 readme = "README.md"
 exclude = [
