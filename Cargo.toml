@@ -61,7 +61,7 @@ features = [
   "std",
   "tonemapping_luts",
   "webgpu",
-  "x11",
+  "wayland",
   "zstd_rust",
 ]
 
